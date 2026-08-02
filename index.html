@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heal Herbs | Nature's Path to Wellness</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #4A6B53;
+            --dark-green: #2C4332;
+            --light-green: #EAF0EC;
+            --accent-brown: #A07D48;
+            --dark-brown: #664E2B;
+            --bg-offwhite: #F9F8F3;
+            --card-bg: #FFFFFF;
+            --text-dark: #212529;
+            --text-muted: #555D65;
+            --border-color: #E2E8F0;
+            --grey-bg: #F1F5F9;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-offwhite);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .brand-font {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background-color: var(--dark-green);
+            color: var(--bg-offwhite);
+            font-size: 0.85rem;
+            padding: 8px 0;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: #FFFFFF;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+
+        .header-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--dark-green);
+        }
+
+        .logo-badge {
+            width: 48px;
+            height: 48px;
+            background: radial-gradient(circle, #f4efe4 0%, #e3d7bf 100%);
+            border: 2px solid var(--accent-brown);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--dark-green);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text .title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--dark-green);
+            line-height: 1.1;
+        }
+
+        .logo-text .subtitle {
+            font-size: 0.65rem;
+            letter-spacing: 1.5px;
+            color: var(--accent-brown);
+            text-transform: uppercase;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 600;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            cursor: pointer;
+            padding: 5px 0;
+            position: relative;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary-green);
+        }
+
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--accent-brown);
+        }
+
+        .admin-nav-btn {
+            background-color: transparent;
+            border: 1px solid var(--primary-green);
+            color: var(--primary-green) !important;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+
+        .admin-nav-btn:hover {
+            background-color: var(--primary-green);
+            color: white !important;
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark-green);
+            cursor: pointer;
+        }
+
+        /* Page View Systems */
+        .page-view {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out forwards;
+        }
+
+        .page-view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(44, 67, 50, 0.85) 0%, rgba(74, 107, 83, 0.75) 100%), 
+                        url('https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+            color: var(--light-green);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-brown);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--dark-brown);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+            margin-left: 12px;
+        }
+
+        .btn-secondary:hover {
+            background-color: white;
+            color: var(--dark-green);
+        }
+
+        /* Section Styling */
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 50px auto;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            color: var(--dark-green);
+            margin-bottom: 12px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-brown);
+            margin: 10px auto 0 auto;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* Feature Cards */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: var(--card-bg);
+            padding: 35px 25px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--light-green);
+            color: var(--primary-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px auto;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 12px;
+            color: var(--dark-green);
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+        }
+
+        .product-img {
+            height: 200px;
+            background-color: var(--grey-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background-color: var(--primary-green);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .product-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-title {
+            font-size: 1.15rem;
+            color: var(--dark-green);
+            margin-bottom: 8px;
+        }
+
+        .product-desc {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 12px;
+            border-top: 1px solid var(--grey-bg);
+        }
+
+        .product-price {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark-brown);
+        }
+
+        /* Filter Controls */
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--primary-green);
+            color: white;
+            border-color: var(--primary-green);
+        }
+
+        /* About Page */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image {
+            background-color: var(--light-green);
+            border-radius: 12px;
+            padding: 20px;
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--dark-green);
+            margin-bottom: 15px;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            color: var(--text-muted);
+        }
+
+        /* Contact Page */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-info-box {
+            background-color: var(--card-bg);
+            padding: 35px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .contact-icon {
+            width: 45px;
+            height: 45px;
+            background-color: var(--light-green);
+            color: var(--primary-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .contact-form {
+            background-color: var(--card-bg);
+            padding: 35px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px rgba(74, 107, 83, 0.15);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Admin Section */
+        .admin-login-box {
+            max-width: 420px;
+            margin: 60px auto;
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+        }
+
+        .admin-dashboard {
+            display: none;
+        }
+
+        .admin-dashboard.active {
+            display: block;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .admin-table th, .admin-table td {
+            padding: 14px 18px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .admin-table th {
+            background-color: var(--grey-bg);
+            font-weight: 600;
+            color: var(--dark-green);
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            border-radius: 4px;
+        }
+
+        .btn-danger {
+            background-color: #e53e3e;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #c53030;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-green);
+            color: #E2E8F0;
+            padding: 60px 0 20px 0;
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            position: relative;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            display: block;
+            width: 30px;
+            height: 2px;
+            background-color: var(--accent-brown);
+            margin-top: 8px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #CBD5E1;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-brown);
+            padding-left: 5px;
+        }
+
+        .social-media-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .social-icon-btn {
+            width: 38px;
+            height: 38px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .social-icon-btn:hover {
+            background-color: var(--accent-brown);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.85rem;
+            color: #94A3B8;
+        }
+
+        /* Responsive UI */
+        @media (max-width: 900px) {
+            .about-grid, .contact-grid, .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Announcement Bar -->
+    <div class="top-bar">
+        🌱 Pure Botanical Extracts & Herbal Formulations | Free Shipping on Select Orders
+    </div>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container header-wrapper">
+            <a href="#" onclick="showPage('home')" class="logo-container">
+                <div class="logo-badge">🌿</div>
+                <div class="logo-text">
+                    <span class="title">HEAL HERBS</span>
+                    <span class="subtitle">Nature's Path to Wellness</span>
+                </div>
+            </a>
+
+            <button class="mobile-toggle" onclick="toggleMenu()">☰</button>
+
+            <nav>
+                <ul id="nav-links">
+                    <li><a onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+                    <li><a onclick="showPage('products')" id="nav-products">Products</a></li>
+                    <li><a onclick="showPage('about')" id="nav-about">About Us</a></li>
+                    <li><a onclick="showPage('contact')" id="nav-contact">Contact Us</a></li>
+                    <li><a onclick="showPage('admin')" id="nav-admin" class="admin-nav-btn">Admin Panel</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT AREA -->
+    <main>
+
+        <!-- ================= HOME PAGE ================= -->
+        <section id="page-home" class="page-view active">
+            <div class="hero">
+                <div class="container hero-content">
+                    <h1>Nature's Path to Wellness</h1>
+                    <p>Discover pure, handcrafted herbal remedies, organic teas, and therapeutic botanical formulations tailored to restore vitality and natural equilibrium.</p>
+                    <div>
+                        <button onclick="showPage('products')" class="btn btn-primary">Browse Products</button>
+                        <button onclick="showPage('about')" class="btn btn-secondary">Our Philosophy</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <section class="section-padding">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Why Choose Heal Herbs?</h2>
+                        <p>We blend centuries-old traditional herbal wisdom with contemporary quality standards.</p>
+                    </div>
+
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">🌿</div>
+                            <h3>100% Pure & Organic</h3>
+                            <p>Sourced strictly from certified organic farms without synthetic fertilizers, pesticides, or fillers.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🧪</div>
+                            <h3>Lab Tested Quality</h3>
+                            <p>Every single batch undergoes rigorous quality assurance to guarantee purity and biological potency.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🤝</div>
+                            <h3>Ethical Sourcing</h3>
+                            <p>Directly supporting local agricultural communities through fair-trade harvesting partnerships.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Products Preview -->
+            <section class="section-padding" style="background-color: var(--light-green);">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Featured Herbal Remedies</h2>
+                        <p>Explore our most popular and effective botanical formulations.</p>
+                    </div>
+
+                    <div class="products-grid" id="featured-products-container">
+                        <!-- Rendered dynamically -->
+                    </div>
+
+                    <div style="text-align: center; margin-top: 40px;">
+                        <button onclick="showPage('products')" class="btn btn-primary">View Full Catalog</button>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- ================= PRODUCTS PAGE ================= -->
+        <section id="page-products" class="page-view">
+            <div class="section-padding">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Our Herbal Catalog</h2>
+                        <p>Explore our collection of natural remedies, therapeutic teas, and extracts.</p>
+                    </div>
+
+                    <div class="filter-bar">
+                        <button class="filter-btn active" onclick="filterProducts('all', this)">All Items</button>
+                        <button class="filter-btn" onclick="filterProducts('Tea', this)">Herbal Teas</button>
+                        <button class="filter-btn" onclick="filterProducts('Oil', this)">Essential Oils</button>
+                        <button class="filter-btn" onclick="filterProducts('Remedy', this)">Natural Remedies</button>
+                    </div>
+
+                    <div class="products-grid" id="all-products-container">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ABOUT PAGE ================= -->
+        <section id="page-about" class="page-view">
+            <div class="section-padding">
+                <div class="container">
+                    <div class="about-grid">
+                        <div class="about-image">
+                            <div style="background-color: var(--dark-green); color: white; padding: 60px 30px; border-radius: 8px; text-align: center;">
+                                <div style="font-size: 3rem; margin-bottom: 10px;">🌿</div>
+                                <h3 style="color: white; font-size: 1.8rem;">HEAL HERBS</h3>
+                                <p style="color: var(--accent-brown); font-style: italic;">Est. Traditional Botanicals</p>
+                            </div>
+                        </div>
+                        <div class="about-text">
+                            <h3>Rooted in Nature, Dedicated to Health</h3>
+                            <p>Founded on the principle that true wellness stems from nature, <strong>Heal Herbs</strong> provides pure, unadulterated botanical solutions designed to support your body's natural healing capacity.</p>
+                            <p>Our formulations unite traditional herbal wisdom with rigorous quality selection. We source our herbs from sustainable growers who respect the earth, ensuring that every leaf, root, and flower retains its natural vitality.</p>
+                            <p>Whether you seek stress relief, immune support, or everyday natural wellness, Heal Herbs delivers trusted herbal options transparently and passionately.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CONTACT PAGE ================= -->
+        <section id="page-contact" class="page-view">
+            <div class="section-padding">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Get In Touch</h2>
+                        <p>Have questions about our herbal formulations? We are here to assist you.</p>
+                    </div>
+
+                    <div class="contact-grid">
+                        <div class="contact-info-box">
+                            <h3>Contact Information</h3>
+                            <p style="margin-bottom: 25px; color: var(--text-muted);">Reach out to us directly or visit our official social channels.</p>
+
+                            <div class="contact-info-item">
+                                <div class="contact-icon">✉</div>
+                                <div>
+                                    <strong>Email Us</strong>
+                                    <p style="color: var(--text-muted);"><a href="mailto:gmailexample.com" style="color: var(--primary-green); text-decoration: none;">gmailexample.com</a></p>
+                                </div>
+                            </div>
+
+                            <div class="contact-info-item">
+                                <div class="contact-icon">🌐</div>
+                                <div>
+                                    <strong>Social Networks</strong>
+                                    <div class="social-media-links" style="margin-top: 8px;">
+                                        <a href="https://facebookexample.com" target="_blank" class="social-icon-btn" title="Facebook">FB</a>
+                                        <a href="https://instagramexample.com" target="_blank" class="social-icon-btn" title="Instagram">IG</a>
+                                        <a href="https://linkedinexample.com" target="_blank" class="social-icon-btn" title="LinkedIn">IN</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-form">
+                            <h3>Send Us a Message</h3>
+                            <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                                <div class="form-group">
+                                    <label for="contact-name">Full Name</label>
+                                    <input type="text" id="contact-name" class="form-control" placeholder="Your name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contact-email">Email Address</label>
+                                    <input type="email" id="contact-email" class="form-control" placeholder="your@email.com" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contact-message">Message</label>
+                                    <textarea id="contact-message" class="form-control" placeholder="How can we help you?" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ADMIN PANEL PAGE ================= -->
+        <section id="page-admin" class="page-view">
+            <div class="section-padding">
+                <div class="container">
+                    
+<!-- Admin Login Screen -->
+                    <div id="admin-login-wrapper" class="admin-login-box">
+                        <div style="text-align: center; margin-bottom: 25px;">
+                            <div class="logo-badge" style="margin: 0 auto 10px auto;">🔒</div>
+                            <h2>Admin Authentication</h2>
+                            <p style="font-size: 0.85rem; color: var(--text-muted);">Sign in to manage product inventory</p>
+                        </div>
+                        <form onsubmit="handleAdminLogin(event)">
+                            <div class="form-group">
+                                <label for="admin-user">Username</label>
+                                <input type="text" id="admin-user" class="form-control" value="" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="admin-pass">Password</label>
+                                <input type="password" id="admin-pass" class="form-control" value="" required>
+                            </div>
+                            <p style="font-size: 0.8rem; color: var(--accent-brown); margin-bottom: 15px;">Default Login: admin / admin123</p>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Access Portal</button>
+                        </form>
+                    </div>
+
+                    <!-- Authenticated Dashboard -->
+                    <div id="admin-dashboard-wrapper" class="admin-dashboard">
+                        <div class="admin-header">
+                            <div>
+                                <h2>CMS Dashboard</h2>
+                                <p style="color: var(--text-muted);">Manage dynamic catalog and store inventory</p>
+                            </div>
+                            <button onclick="handleAdminLogout()" class="btn btn-secondary" style="border-color: var(--primary-green); color: var(--primary-green);">Log Out</button>
+                        </div>
+
+                        <!-- Add Product Form -->
+                        <div class="contact-form" style="margin-bottom: 40px;">
+                            <h3>Add New Product</h3>
+                            <form onsubmit="handleAddProduct(event)" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                <div class="form-group" style="grid-column: span 2;">
+                                    <label>Product Title</label>
+                                    <input type="text" id="new-prod-title" class="form-control" required placeholder="e.g. Organic Chamomile Tea">
+                                </div>
+                                <div class="form-group">
+                                    <label>Category</label>
+                                    <select id="new-prod-cat" class="form-control">
+                                        <option value="Tea">Herbal Tea</option>
+                                        <option value="Oil">Essential Oil</option>
+                                        <option value="Remedy">Natural Remedy</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Price ($)</label>
+                                    <input type="number" step="0.01" id="new-prod-price" class="form-control" required placeholder="14.99">
+                                </div>
+                                <div class="form-group" style="grid-column: span 2;">
+                                    <label>Description</label>
+                                    <textarea id="new-prod-desc" class="form-control" style="min-height: 80px;" required placeholder="Enter therapeutic benefits and ingredient overview..."></textarea>
+                                </div>
+                                <div style="grid-column: span 2;">
+                                    <button type="submit" class="btn btn-primary">Save to Catalog</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Product Table -->
+                        <h3>Current Product List</h3>
+                        <table class="admin-table" style="margin-top: 15px;">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Title</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-products-table">
+                                <!-- Rendered dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="logo-container" style="color: white; margin-bottom: 15px;">
+                        <div class="logo-badge" style="background: white;">🌿</div>
+                        <div class="logo-text">
+                            <span class="title" style="color: white;">HEAL HERBS</span>
+                            <span class="subtitle" style="color: var(--accent-brown);">Nature's Path to Wellness</span>
+                        </div>
+                    </div>
+                    <p style="color: #94A3B8; font-size: 0.9rem;">Empowering your natural health journey through ethically sourced organic herbs and traditional remedies.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a onclick="showPage('home')">Home</a></li>
+                        <li><a onclick="showPage('products')">Products</a></li>
+                        <li><a onclick="showPage('about')">About Us</a></li>
+                        <li><a onclick="showPage('contact')">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Categories</h4>
+                    <ul class="footer-links">
+                        <li><a onclick="showPage('products')">Herbal Teas</a></li>
+                        <li><a onclick="showPage('products')">Essential Oils</a></li>
+                        <li><a onclick="showPage('products')">Tinctures</a></li>
+                        <li><a onclick="showPage('products')">Supplements</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <p style="font-size: 0.9rem; color: #CBD5E1; margin-bottom: 10px;">Email: <a href="mailto:gmailexample.com" style="color: var(--accent-brown); text-decoration: none;">gmailexample.com</a></p>
+                    <div class="social-media-links">
+                        <a href="https://facebookexample.com" target="_blank" class="social-icon-btn" title="Facebook">FB</a>
+                        <a href="https://instagramexample.com" target="_blank" class="social-icon-btn" title="Instagram">IG</a>
+                        <a href="https://linkedinexample.com" target="_blank" class="social-icon-btn" title="LinkedIn">IN</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2026 Heal Herbs. All rights reserved. Nature's Path to Wellness.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic & Data State -->
+    <script>
+        // Initial Product Database State
+        let products = [
+            {
+                id: 1,
+                title: 'Lavender Soothing Oil',
+                category: 'Oil',
+                price: 18.50,
+                desc: 'Pure cold-pressed lavender essential oil for relaxation, stress relief, and restorative sleep support.'
+            },
+            {
+                id: 2,
+                title: 'Chamomile Bliss Tea',
+                category: 'Tea',
+                price: 12.99,
+                desc: 'Hand-picked organic chamomile flowers blended for calm digestive health and bedtime tranquility.'
+            },
+            {
+                id: 3,
+                title: 'Echinacea Immunity Blend',
+                category: 'Remedy',
+                price: 24.00,
+                desc: 'Potent botanical tincture designed to bolster immune system vitality during seasonal changes.'
+            },
+            {
+                id: 4,
+                title: 'Rosemary Focus Extract',
+                category: 'Oil',
+                price: 16.75,
+                desc: 'Aromatic steam-distilled rosemary oil to support cognitive clarity and energetic concentration.'
+            }
+        ];
+
+        // Page Router
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-view');
+            pages.forEach(p => p.classList.remove('active'));
+
+            // Deactivate nav links
+            const navs = document.querySelectorAll('nav a');
+            navs.forEach(n => n.classList.remove('active'));
+
+            // Show selected page
+            const target = document.getElementById('page-' + pageId);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            // Activate current nav
+            const activeNav = document.getElementById('nav-' + pageId);
+            if (activeNav) {
+                activeNav.classList.add('active');
+            }
+
+            // Close mobile menu if open
+            document.getElementById('nav-links').classList.remove('show');
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Render Product Lists
+        function renderProducts(filterCategory = 'all') {
+            const featuredContainer = document.getElementById('featured-products-container');
+            const allContainer = document.getElementById('all-products-container');
+            const adminTable = document.getElementById('admin-products-table');
+
+            let filtered = products;
+            if (filterCategory !== 'all') {
+                filtered = products.filter(p => p.category === filterCategory);
+            }
+
+            // Featured (First 3)
+            if (featuredContainer) {
+                featuredContainer.innerHTML = products.slice(0, 3).map(p => `
+                    <div class="product-card">
+                        <div class="product-img">
+                            <span style="font-size: 3rem;">🌿</span>
+                            <span class="product-badge">${p.category}</span>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">${p.title}</h3>
+                            <p class="product-desc">${p.desc}</p>
+                            <div class="product-meta">
+                                <span class="product-price">$${p.price.toFixed(2)}</span>
+                                <button onclick="alert('Inquiry sent for ${p.title}')" class="btn btn-primary btn-sm">Inquire</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // All Products Catalog
+            if (allContainer) {
+                allContainer.innerHTML = filtered.map(p => `
+                    <div class="product-card">
+                        <div class="product-img">
+                            <span style="font-size: 3rem;">🌿</span>
+                            <span class="product-badge">${p.category}</span>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">${p.title}</h3>
+                            <p class="product-desc">${p.desc}</p>
+                            <div class="product-meta">
+                                <span class="product-price">$${p.price.toFixed(2)}</span>
+                                <button onclick="alert('Inquiry sent for ${p.title}')" class="btn btn-primary btn-sm">Inquire</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Admin Table
+            if (adminTable) {
+                adminTable.innerHTML = products.map(p => `
+                    <tr>
+                        <td>#${p.id}</td>
+                        <td><strong>${p.title}</strong></td>
+                        <td><span class="product-badge" style="position:static;">${p.category}</span></td>
+                        <td>$${p.price.toFixed(2)}</td>
+                        <td>
+                            <button onclick="deleteProduct(${p.id})" class="btn btn-danger btn-sm">Delete</button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        // Category Filter
+        function filterProducts(category, btnElement) {
+            const btns = document.querySelectorAll('.filter-btn');
+            btns.forEach(b => b.classList.remove('active'));
+            btnElement.classList.add('active');
+            renderProducts(category);
+        }
+
+        // Contact Form Submission
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            alert('Thank you for contacting Heal Herbs! We have received your message and will respond shortly via email.');
+            document.getElementById('contactForm').reset();
+        }
+
+        // Admin Authentication
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('admin-user').value;
+            const p = document.getElementById('admin-pass').value;
+
+            if (u === 'Fatima' && p === 'Fatima6862') {
+                document.getElementById('admin-login-wrapper').style.display = 'none';
+                document.getElementById('admin-dashboard-wrapper').classList.add('active');
+            } else {
+                alert('Invalid credentials. Use username / password');
+            }
+        }
+
+        function handleAdminLogout() {
+            document.getElementById('admin-login-wrapper').style.display = 'block';
+            document.getElementById('admin-dashboard-wrapper').classList.remove('active');
+        }
+
+        // Add Product
+        function handleAddProduct(e) {
+            e.preventDefault();
+            const title = document.getElementById('new-prod-title').value;
+            const category = document.getElementById('new-prod-cat').value;
+            const price = parseFloat(document.getElementById('new-prod-price').value);
+            const desc = document.getElementById('new-prod-desc').value;
+
+            const newId = products.length ? Math.max(...products.map(p => p.id)) + 1 : 1;
+            products.push({ id: newId, title, category, price, desc });
+
+            renderProducts();
+            e.target.reset();
+            alert('New product added to catalog successfully!');
+        }
+
+        // Delete Product
+        function deleteProduct(id) {
+            if (confirm('Are you sure you want to delete this product?')) {
+                products = products.filter(p => p.id !== id);
+                renderProducts();
+            }
+        }
+
+        // Mobile Toggle
+        function toggleMenu() {
+            document.getElementById('nav-links').classList.toggle('show');
+        }
+
+        // Initialize App
+        window.onload = function() {
+            renderProducts();
+        };
+    </script>
+</body>
+</html>
